@@ -1,0 +1,112 @@
+[gd_scene load_steps=12 format=3 uid="uid://main_level_uid"]
+
+[ext_resource type="PackedScene" uid="uid://bqjp5ywvhcknu" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://c2qjp5ywvhcknu" path="res://scenes/enemies/basic_enemy.tscn" id="2_enemy"]
+[ext_resource type="PackedScene" uid="uid://dpjp5ywvhcknu" path="res://scenes/items/power_up.tscn" id="3_powerup"]
+[ext_resource type="PackedScene" uid="uid://hud_scene_uid" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/systems/camera_controller.gd" id="5_camera"]
+[ext_resource type="Texture2D" uid="uid://cjrjucsjhdnw4" path="res://icon.svg" id="6_icon"]
+[ext_resource type="PackedScene" uid="uid://flying_enemy_uid" path="res://scenes/enemies/flying_enemy.tscn" id="7_flying"]
+[ext_resource type="PackedScene" uid="uid://tank_enemy_uid" path="res://scenes/enemies/tank_enemy.tscn" id="8_tank"]
+[ext_resource type="PackedScene" uid="uid://archer_enemy_uid" path="res://scenes/enemies/archer_enemy.tscn" id="9_archer"]
+[ext_resource type="PackedScene" uid="uid://door_scene_uid" path="res://scenes/systems/door.tscn" id="10_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(200, 32)
+
+[node name="MainLevel" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+zoom = Vector2(1.5, 1.5)
+script = ExtResource("5_camera")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(200, 300)
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="GroundPlatform" type="StaticBody2D" parent="Platforms"]
+position = Vector2(400, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/GroundPlatform"]
+modulate = Color(0.3, 0.8, 0.3, 1)
+texture = ExtResource("6_icon")
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/GroundPlatform"]
+shape = SubResource("RectangleShape2D_platform")
+scale = Vector2(4, 1)
+
+[node name="Platform1" type="StaticBody2D" parent="Platforms"]
+position = Vector2(300, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform1"]
+modulate = Color(0.3, 0.8, 0.3, 1)
+texture = ExtResource("6_icon")
+region_enabled = true
+region_rect = Rect2(0, 0, 200, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform1"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Platform2" type="StaticBody2D" parent="Platforms"]
+position = Vector2(600, 350)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform2"]
+modulate = Color(0.3, 0.8, 0.3, 1)
+texture = ExtResource("6_icon")
+region_enabled = true
+region_rect = Rect2(0, 0, 200, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform2"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Platform3" type="StaticBody2D" parent="Platforms"]
+position = Vector2(900, 300)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform3"]
+modulate = Color(0.3, 0.8, 0.3, 1)
+texture = ExtResource("6_icon")
+region_enabled = true
+region_rect = Rect2(0, 0, 200, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform3"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Enemy1" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(500, 450)
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(800, 450)
+
+[node name="FlyingEnemy1" parent="Enemies" instance=ExtResource("7_flying")]
+position = Vector2(650, 250)
+
+[node name="TankEnemy1" parent="Enemies" instance=ExtResource("8_tank")]
+position = Vector2(1100, 450)
+
+[node name="ArcherEnemy1" parent="Enemies" instance=ExtResource("9_archer")]
+position = Vector2(400, 350)
+
+[node name="PowerUps" type="Node2D" parent="."]
+
+[node name="DoubleJump" parent="PowerUps" instance=ExtResource("3_powerup")]
+position = Vector2(900, 250)
+power_up_type = 0
+
+[node name="BossDoor" parent="." instance=ExtResource("10_door")]
+position = Vector2(1200, 450)
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 1500.0
+offset_bottom = 1000.0
+color = Color(0.1, 0.1, 0.2, 1)

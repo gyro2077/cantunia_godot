@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3 uid="uid://boss_guardian_uid"]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss_forest_guardian.gd" id="1_boss"]
+[ext_resource type="Texture2D" uid="uid://cjrjucsjhdnw4" path="res://icon.svg" id="2_icon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(80, 80)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 300.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2"]
+radius = 150.0
+
+[node name="BossForestGuardian" type="CharacterBody2D" groups=["boss", "enemies"]]
+script = ExtResource("1_boss")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.3, 0.8, 0.3, 1)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_icon")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="SlamArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlamArea"]
+shape = SubResource("CircleShape2D_2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

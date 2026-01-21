@@ -1,0 +1,18 @@
+[gd_scene load_steps=6 format=3 uid="uid://projectile_uid"]
+
+[ext_resource type="Script" path="res://scripts/enemies/projectile.gd" id="1_projectile"]
+[ext_resource type="Texture2D" uid="uid://cjrjucsjhdnw4" path="res://icon.svg" id="2_icon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 8.0
+
+[node name="Projectile" type="Area2D"]
+script = ExtResource("1_projectile")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.5, 0.2, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")

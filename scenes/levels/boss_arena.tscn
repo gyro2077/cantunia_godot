@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3 uid="uid://boss_arena_uid"]
+
+[ext_resource type="PackedScene" uid="uid://boss_guardian_uid" path="res://scenes/enemies/boss_forest_guardian.tscn" id="1_boss"]
+[ext_resource type="PackedScene" uid="uid://hud_scene_uid" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" uid="uid://boss_ui_uid" path="res://scenes/ui/boss_health_bar.tscn" id="3_boss_ui"]
+[ext_resource type="Texture2D" uid="uid://cjrjucsjhdnw4" path="res://icon.svg" id="4_icon"]
+[ext_resource type="Script" path="res://scripts/systems/camera_controller.gd" id="5_camera"]
+[ext_resource type="PackedScene" uid="uid://bqjp5ywvhcknu" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="PackedScene" uid="uid://door_scene_uid" path="res://scenes/systems/door.tscn" id="7_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(400, 32)
+
+[node name="BossArena" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+zoom = Vector2(1.2, 1.2)
+script = ExtResource("5_camera")
+
+[node name="Boss" parent="." instance=ExtResource("1_boss")]
+position = Vector2(700, 450)
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="BossHealthBar" parent="." instance=ExtResource("3_boss_ui")]
+
+[node name="Player" parent="." instance=ExtResource("6_player")]
+position = Vector2(300, 480)
+
+[node name="ReturnDoor" parent="." instance=ExtResource("7_door")]
+position = Vector2(250, 480)
+target_scene = "res://scenes/levels/main_level.tscn"
+door_label = "Salir"
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="GroundPlatform" type="StaticBody2D" parent="Platforms"]
+position = Vector2(576, 550)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/GroundPlatform"]
+modulate = Color(0.4, 0.4, 0.4, 1)
+texture = ExtResource("4_icon")
+region_enabled = true
+region_rect = Rect2(0, 0, 800, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/GroundPlatform"]
+shape = SubResource("RectangleShape2D_platform")
+scale = Vector2(2, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Platforms"]
+position = Vector2(200, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/LeftWall"]
+modulate = Color(0.3, 0.3, 0.3, 1)
+texture = ExtResource("4_icon")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/LeftWall"]
+shape = SubResource("RectangleShape2D_platform")
+rotation = 1.5708
+scale = Vector2(4, 0.08)
+
+[node name="RightWall" type="StaticBody2D" parent="Platforms"]
+position = Vector2(950, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/RightWall"]
+modulate = Color(0.3, 0.3, 0.3, 1)
+texture = ExtResource("4_icon")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RightWall"]
+shape = SubResource("RectangleShape2D_platform")
+rotation = 1.5708
+scale = Vector2(4, 0.08)
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 1300.0
+offset_bottom = 800.0
+color = Color(0.15, 0.25, 0.15, 1)

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpjp5ywvhcknu"]
+
+[ext_resource type="Script" path="res://scripts/items/power_up.gd" id="1_powerup"]
+[ext_resource type="Texture2D" uid="uid://cjrjucsjhdnw4" path="res://icon.svg" id="2_icon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(24, 24)
+
+[node name="PowerUp" type="Area2D" groups=["collectibles"]]
+script = ExtResource("1_powerup")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.9, 0.3, 1)
+texture = ExtResource("2_icon")
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

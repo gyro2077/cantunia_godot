@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://door_scene_uid"]
+
+[ext_resource type="Script" path="res://scripts/systems/door.gd" id="1_door"]
+[ext_resource type="Texture2D" uid="uid://cjrjucsjhdnw4" path="res://icon.svg" id="2_icon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(50, 80)
+
+[node name="Door" type="Area2D"]
+script = ExtResource("1_door")
+target_scene = "res://scenes/levels/boss_arena.tscn"
+door_label = "Boss Arena"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.7, 0, 1)
+scale = Vector2(1.5, 2.5)
+texture = ExtResource("2_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -80.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 14
+text = "Presiona E
+Boss Arena"
+horizontal_alignment = 1
+vertical_alignment = 1
